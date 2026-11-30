@@ -6,7 +6,6 @@ import { body, validationResult } from 'express-validator';
 const organizationValidation = [
     body('name')
         .trim()
-        .escape()
         .notEmpty()
         .withMessage('Organization name is required')
         .isLength({ min: 3, max: 150 })
@@ -14,7 +13,6 @@ const organizationValidation = [
 
     body('description')
         .trim()
-        .escape()
         .notEmpty()
         .withMessage('Organization description is required')
         .isLength({ max: 500 })

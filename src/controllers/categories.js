@@ -15,7 +15,6 @@ import { getProjectDetails } from '../models/projects.js';
 const categoryValidation = [
     body('name')
         .trim()
-        .escape()
         .notEmpty()
         .withMessage('Category name is required')
         .isLength({ min: 3, max: 100 })
