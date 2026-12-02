@@ -5,11 +5,13 @@
 
     <section>
         <h2><%= categoryDetails.name %></h2>
-        <p>
-    <a href="/edit-category/<%= categoryDetails.category_id %>">
-        Edit Category
-    </a>
+    <% if (isAdmin) { %>
+    <p>
+        <a href="/edit-category/<%= categoryDetails.category_id %>">
+            Edit Category
+        </a>
     </p>
+    <% } %>
         <h3>Service Projects in This Category</h3>
 
         <ul>

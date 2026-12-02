@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1>Dashboard</h1>
+
+    <p>Welcome, <%= name %>!</p>
+
+    <p>Email Address: <%= email %></p>
+    
+    <% if (isAdmin) { %>
+    <p><a href="/users">View Registered Users</a></p>
+<% } %>
+</main>
+
+<%- include('partials/footer') %>

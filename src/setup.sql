@@ -225,4 +225,30 @@ VALUES
     (12, 1), (12, 4),
     (13, 2), (13, 4),
     (14, 2), (14, 4),
-    (15, 1), (15, 2), (15, 4);    
+    (15, 1), (15, 2), (15, 4);
+
+-- =========================================
+-- Authentication and Authorization
+-- =========================================
+
+-- Create roles table
+CREATE TABLE roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT
+);
+
+-- Insert default roles
+INSERT INTO roles (role_name, role_description) VALUES
+('user', 'Standard user with basic access'),
+('admin', 'Administrator with full system access');
+
+-- Create users table
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER REFERENCES roles(role_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

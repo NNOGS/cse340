@@ -2,7 +2,9 @@
 
 <main>
     <h1><%= title %></h1>
+    <% if (isAdmin) { %>
     <a href="/new-project">Add New Service Project</a>
+    <% } %>
 
     <h2>Upcoming Service Projects</h2>
 

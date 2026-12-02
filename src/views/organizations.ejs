@@ -3,7 +3,9 @@
 <main>
     <h1><%= title %></h1>
     
+    <% if (isAdmin) { %>
     <p><a href="/new-organization">Add a new organization</a></p>
+    <% } %>
 
     <p>Here are a few of our partner organizations:</p>
 
