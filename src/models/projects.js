@@ -127,5 +127,61 @@ const updateProject = async (projectId, title, description, location, date, orga
     return result.rows[0];
 };
 
-export { getAllProjects, getProjectsByOrganizationId, getProjectDetails, createProject, updateProject };
+
+/**
+ * Adds a user as a volunteer for a project.
+ */
+const addVolunteer = async (userId, projectId) => {
+    const query = `
+        INSERT INTO public.project_volunteers (user_id, project_id)
+        VALUES ($1, $2)
+        ON CONFLICT (user_id, project_id) DO NOTHING;
+    `;
+
+    const queryParams = [userId, projectId];
+    await db.query(query, queryParams);
+};
+
+/**
+ * Removes a user from a project's volunteer list.
+ */
+const removeVolunteer = async (userId, projectId) => {
+    const query = `
+        DELETE FROM public.project_volunteers
+        WHERE user_id = $1 AND project_id = $2;
+    `;
+
+    const queryParams = [userId, projectId];
+    await db.query(query, queryParams);
+};
+
+/**
+ * Gets all projects a user has volunteered for.
+ */
+const getVolunteerProjects = async (userId) => {
+    const query = `
+        SELECT
+            sp.project_id,
+            sp.title,
+            sp.description,
+            sp.location,
+            sp.date,
+            o.name AS organization_name
+        FROM public.project_volunteers pv
+        JOIN public.service_projects sp
+            ON pv.project_id = sp.project_id
+        JOIN public.organization o
+            ON sp.organization_id = o.organization_id
+        WHERE pv.user_id = $1
+        ORDER BY sp.date ASC;
+    `;
+
+    const queryParams = [userId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows;
+};
+
+
+export { getAllProjects, getProjectsByOrganizationId, getProjectDetails, createProject, updateProject, addVolunteer, removeVolunteer, getVolunteerProjects };
  

@@ -2,6 +2,7 @@
 import bcrypt from 'bcrypt';
 import { body, validationResult } from 'express-validator';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { getVolunteerProjects } from '../models/projects.js';
 
 const userValidation = [
     body('name')
@@ -142,13 +143,17 @@ const requireRole = (role) => {
 const showDashboard = async (req, res) => {
     const name = req.session.user.name;
     const email = req.session.user.email;
+    const userId = req.session.user.user_id;
+
+    const volunteerProjects = await getVolunteerProjects(userId);
 
     const title = 'Dashboard';
 
     res.render('dashboard', {
         title,
         name,
-        email
+        email,
+        volunteerProjects
     });
 };
 

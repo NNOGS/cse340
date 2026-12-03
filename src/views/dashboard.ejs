@@ -1,3 +1,4 @@
+
 <%- include('partials/header') %>
 
 <main>
@@ -6,10 +7,39 @@
     <p>Welcome, <%= name %>!</p>
 
     <p>Email Address: <%= email %></p>
-    
+
     <% if (isAdmin) { %>
-    <p><a href="/users">View Registered Users</a></p>
-<% } %>
+        <p><a href="/users">View Registered Users</a></p>
+    <% } %>
+
+    <section>
+        <h2>My Volunteer Projects</h2>
+
+        <% if (volunteerProjects.length > 0) { %>
+            <ul>
+                <% volunteerProjects.forEach(project => { %>
+                    <li>
+                        <h3>
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
+                        </h3>
+
+                        <p>Organization: <%= project.organization_name %></p>
+                        <p>Location: <%= project.location %></p>
+                        <p>Date: <%= new Date(project.date).toLocaleDateString('en-GB') %></p>
+
+                        <form action="/project/<%= project.project_id %>/withdraw" method="POST">
+                            <input type="hidden" name="redirectTo" value="/dashboard">
+                            <button type="submit">Remove Me as Volunteer</button>
+                        </form>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p>You have not volunteered for any projects yet.</p>
+        <% } %>
+    </section>
 </main>
 
 <%- include('partials/footer') %>

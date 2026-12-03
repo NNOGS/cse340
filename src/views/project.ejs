@@ -34,6 +34,21 @@
         Edit Categories
         </a>
         <% } %>
+
+        <% if (isLoggedIn) { %>
+        <% if (isVolunteer) { %>
+        <p>You are volunteering for this project.</p>
+
+        <form action="/project/<%= projectDetails.project_id %>/withdraw" method="POST">
+            <button type="submit">Remove Me as Volunteer</button>
+        </form>
+        <% } else { %>
+        <form action="/project/<%= projectDetails.project_id %>/volunteer" method="POST">
+            <button type="submit">Volunteer for This Project</button>
+        </form>
+        <% } %>
+        <% } %>
+
         <h3>Project Categories</h3>
 
         <ul>
